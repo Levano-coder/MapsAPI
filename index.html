@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Maplibre GL -->
+    <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+
+    <!-- Maplibre GL Leaflet  -->
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
+</head>
+
+<body>
+    <div id="map" style="width: 100%; height: 500px"></div>
+    <script>
+        const lon = 12.39492304911077;
+        const lat = 42.913909101398644;
+        const zoom = 12;
+        const map = L.map('map').setView([lat, lon], zoom);
+
+        L.maplibreGL({
+        style: 'https://tiles.openfreemap.org/styles/liberty',
+        }).addTo(map);
+
+        const marker = L.marker([lat, lon]).addTo(map);
+    </script>
+    
+</body>
+</html>
